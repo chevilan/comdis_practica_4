@@ -31,7 +31,7 @@ public interface Calculator {
 
     @WebMethod(operationName = "raiz")
     @WebResult(name = "resultado")
-    float root(@WebParam(name = "radicando") int a);
+    float sqrt(@WebParam(name = "radicando") int a);
 
     @WebMethod(operationName = "maximo")
     @WebResult(name = "resultado")

@@ -44,4 +44,9 @@ tasks.register<JavaExec>("runClient") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("org.example.Client")
     standardInput = System.`in`
+
+    doFirst {
+        gradle.startParameter.consoleOutput = org.gradle.api.logging.configuration.ConsoleOutput.Plain
+    }
 }
+

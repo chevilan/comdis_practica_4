@@ -1,9 +1,8 @@
 package org.example.calculator;
 
-import jakarta.jws.WebMethod;
-import jakarta.jws.WebParam;
-import jakarta.jws.WebResult;
 import jakarta.jws.WebService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
@@ -13,6 +12,8 @@ import java.util.*;
         serviceName = "Calculator"
 )
 public class CalculatorImpl implements Calculator {
+    private static final Logger logger = LoggerFactory.getLogger(CalculatorImpl.class);
+
     @Override
     public int sum(int a, int b){
         return a + b;
@@ -27,14 +28,14 @@ public class CalculatorImpl implements Calculator {
     }
     @Override
     public float div(int a, int b) {
-        return a / b;
+        return (float) a / b;
     }
     @Override
     public int pow(int a, int b) {
         return (int) Math.pow(a, b);
     }
     @Override
-    public float root(int a) {
+    public float sqrt(int a) {
         return (float) Math.sqrt(a);
     }
     @Override
@@ -56,21 +57,37 @@ public class CalculatorImpl implements Calculator {
     @Override
     public float median(List<Integer> a) {
         Collections.sort(a);
-        if (a.size() % 2 == 0)
+        if (a.size() % 2 == 1)
             return a.get(a.size() / 2);
-        int middle1 = a.get((int) a.size() / 2);
-        int middle2 = a.get((int) a.size() / 2 + 1);
-        return (middle1 + middle2 / 2);
+        int middle1 = a.get((int) a.size() / 2 - 1);
+        int middle2 = a.get((int) a.size() / 2);
+        return ((float) (middle1 + middle2) / 2);
     }
     @Override
     public int mode(List<Integer> a) {
-        // valor, numero apariciones
+        if (a == null || a.isEmpty()) {
+            throw new IllegalArgumentException("La lista no puede estar vacía");
+        }
         Map<Integer, Integer> map = new HashMap<>();
-        for (var i : a) {
+        for (int i : a) {
             map.put(i, map.getOrDefault(i, 0) + 1);
         }
-        return Collections.max(map.keySet());
+        int max = 0;
+        for (int count : map.values()) {
+            if (count > max) {
+                max = count;
+            }
+        }
+        int mode = Integer.MAX_VALUE;
+        for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
+            if (entry.getValue() == max && entry.getKey() < mode) {
+                mode = entry.getKey();
+            }
+        }
+        return mode;
     }
+
+
     @Override
     public float standDeviation(List<Integer> a) {
         float mean = mean(a);
